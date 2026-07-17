@@ -60,7 +60,23 @@ body {
 }
 
 div.kc-logo-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
   margin: 0 auto 4px;
+}
+
+div.kc-logo-text::before {
+  content: "";
+  display: inline-block;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  background-image: url(../img/logo.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
   filter: drop-shadow(0 4px 10px rgba(46, 16, 101, 0.4));
 }
 
