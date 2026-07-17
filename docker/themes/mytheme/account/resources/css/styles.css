@@ -1,0 +1,117 @@
+/* =========================================================
+   mytheme - custom Keycloak Account Console theme
+   Reuses the same purple / pink palette defined in the
+   login theme (../../login/resources/css/styles.css) so both
+   apps look like one product.
+   ========================================================= */
+
+:root {
+  --kc-purple-900: #2e1065;
+  --kc-purple-700: #6d28d9;
+  --kc-purple-600: #7c3aed;
+  --kc-purple-500: #9333ea;
+  --kc-pink-500: #ec4899;
+  --kc-pink-400: #f472b6;
+  --kc-pink-300: #f9a8d4;
+  --kc-text-dark: #2b1746;
+  --kc-text-muted: #7a6a94;
+  --kc-danger: #e11d48;
+  --kc-success: #16a34a;
+  --kc-radius: 18px;
+
+  --pf-v5-global--primary-color--100: var(--kc-purple-600);
+  --pf-v5-global--primary-color--200: var(--kc-purple-700);
+  --pf-v5-global--active-color--100: var(--kc-purple-600);
+  --pf-v5-global--active-color--400: var(--kc-purple-700);
+  --pf-v5-global--link--Color: var(--kc-purple-600);
+  --pf-v5-global--link--Color--hover: var(--kc-pink-500);
+  --pf-v5-global--BackgroundColor--dark-100: var(--kc-purple-900);
+  --pf-v5-global--BorderColor--100: #ecdff9;
+  --pf-v5-global--FocusColor--default: var(--kc-purple-500);
+}
+
+/* Page background */
+#root,
+.pf-v5-c-page {
+  background-color: #faf7ff;
+}
+
+/* Top bar (logo, realm/user dropdowns) */
+.pf-v5-c-masthead {
+  background: linear-gradient(90deg, var(--kc-purple-900) 0%, var(--kc-purple-600) 60%, var(--kc-pink-500) 100%);
+}
+
+.pf-v5-c-masthead .pf-v5-c-nav__link,
+.pf-v5-c-masthead a,
+.pf-v5-c-masthead button {
+  color: #fdf4ff;
+}
+
+/* Left sidebar navigation */
+.pf-v5-c-page__sidebar-body,
+.pf-v5-c-nav {
+  background-color: #ffffff;
+}
+
+.pf-v5-c-nav__link {
+  color: var(--kc-text-dark);
+  font-weight: 500;
+}
+
+.pf-v5-c-nav__link:hover {
+  color: var(--kc-purple-600);
+  background-color: #f2eafe;
+}
+
+.pf-v5-c-nav__item.pf-m-current .pf-v5-c-nav__link,
+.pf-v5-c-nav__link.pf-m-current {
+  color: var(--kc-purple-700);
+  font-weight: 700;
+  background-color: #f2eafe;
+  border-left: 3px solid var(--kc-purple-600);
+}
+
+/* Cards / content sections */
+.pf-v5-c-card {
+  border-radius: var(--kc-radius);
+  border: 1px solid #ecdff9;
+  box-shadow: 0 6px 20px rgba(76, 29, 149, 0.08);
+}
+
+.pf-v5-c-card__title {
+  color: var(--kc-text-dark);
+  font-weight: 700;
+}
+
+/* Primary buttons ("Save", "Sign out", etc.) */
+.pf-v5-c-button.pf-m-primary {
+  background: linear-gradient(90deg, var(--kc-purple-600) 0%, var(--kc-pink-500) 100%);
+  border: none;
+}
+
+.pf-v5-c-button.pf-m-primary:hover {
+  filter: brightness(1.06);
+}
+
+.pf-v5-c-button.pf-m-link {
+  color: var(--kc-purple-600);
+}
+
+.pf-v5-c-button.pf-m-link:hover {
+  color: var(--kc-pink-500);
+}
+
+/* Form fields */
+.pf-v5-c-form-control:focus {
+  border-color: var(--kc-purple-500);
+  box-shadow: 0 0 0 1px var(--kc-purple-500);
+}
+
+/* Alerts */
+.pf-v5-c-alert.pf-m-success {
+  --pf-v5-c-alert--BorderTopColor: var(--kc-success);
+}
+
+.pf-v5-c-alert.pf-m-danger {
+  --pf-v5-c-alert--BorderTopColor: var(--kc-danger);
+}

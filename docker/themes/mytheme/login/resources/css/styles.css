@@ -1,7 +1,390 @@
-.kc-logo-text {
-  background-image: url("../img/logo.png");
-  background-repeat: no-repeat;
-  background-size: contain;
-  height: 60px;
-  width: 200px;
+:root {
+  --kc-purple-900: #2e1065;
+  --kc-purple-700: #6d28d9;
+  --kc-purple-600: #7c3aed;
+  --kc-purple-500: #9333ea;
+  --kc-pink-500: #ec4899;
+  --kc-pink-400: #f472b6;
+  --kc-pink-300: #f9a8d4;
+  --kc-text-dark: #2b1746;
+  --kc-text-muted: #7a6a94;
+  --kc-danger: #e11d48;
+  --kc-success: #16a34a;
+  --kc-radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html.login-pf,
+html.login-pf body {
+  height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--kc-text-dark);
+  background: radial-gradient(circle at 15% 20%, #d8b4fe 0%, transparent 45%),
+    radial-gradient(circle at 85% 0%, #fbcfe8 0%, transparent 40%),
+    linear-gradient(135deg, var(--kc-purple-900) 0%, var(--kc-purple-600) 45%, var(--kc-pink-500) 100%);
+  background-attachment: fixed;
+}
+
+/* Full page wrapper: center the card */
+.login-pf-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 40px 16px;
+}
+
+/* Top logo / brand area */
+#kc-header {
+  color: #fdf4ff;
+  margin-bottom: 24px;
+  text-align: center;
+  overflow: visible;
+  white-space: normal;
+}
+
+#kc-header-wrapper {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: none;
+  text-shadow: 0 2px 12px rgba(46, 16, 101, 0.45);
+}
+
+div.kc-logo-text {
+  margin: 0 auto 4px;
+  filter: drop-shadow(0 4px 10px rgba(46, 16, 101, 0.4));
+}
+
+/* Main card */
+.card-pf {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border: none;
+  border-radius: var(--kc-radius);
+  padding: 40px 36px 32px;
+  box-shadow: 0 20px 60px rgba(76, 29, 149, 0.35), 0 2px 8px rgba(76, 29, 149, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-pf::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--kc-purple-600), var(--kc-pink-500));
+}
+
+.login-pf-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+#kc-page-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--kc-text-dark);
+  margin: 0 0 6px;
+}
+
+.login-pf-header .subtitle,
+.login-pf-header .required {
+  color: var(--kc-text-muted);
+  font-size: 13px;
+}
+
+/* Form fields */
+#kc-form label,
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--kc-text-dark);
+  margin-bottom: 6px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+#kc-form input[type="text"],
+#kc-form input[type="password"],
+#kc-form input[type="email"],
+.pf-c-form-control {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 15px;
+  border: 2px solid #ecdff9;
+  border-radius: 12px;
+  background-color: #faf7ff;
+  color: var(--kc-text-dark);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.pf-c-form-control:focus,
+#kc-form input:focus {
+  outline: none;
+  /* border-color: var(--kc-purple-500);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(147, 51, 234, 0.15); */
+}
+
+/* Password field + visibility toggle wrapper */
+.pf-c-input-group {
+  display: flex;
+  align-items: center;
+  border: 2px solid #ecdff9;
+  border-radius: 12px;
+  background-color: #faf7ff;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.pf-c-input-group:focus-within {
+  border-color: var(--kc-purple-500);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(147, 51, 234, 0.15);
+}
+
+.pf-c-input-group input.pf-c-form-control {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  flex: 1;
+}
+
+.pf-c-input-group input.pf-c-form-control:focus {
+  box-shadow: none;
+}
+
+button.pf-c-button.pf-m-control {
+  background: transparent;
+  border: none;
+  color: var(--kc-text-muted);
+  padding: 0 14px;
+  cursor: pointer;
+}
+
+button.pf-c-button.pf-m-control:hover {
+  color: var(--kc-purple-600);
+}
+
+/* Remember me + forgot password row */
+#kc-form-options {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+#kc-form-options .checkbox label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--kc-text-muted);
+  cursor: pointer;
+}
+
+#kc-form-options input[type="checkbox"] {
+  accent-color: var(--kc-purple-600);
+  width: 15px;
+  height: 15px;
+}
+
+.login-pf-settings {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.login-pf-settings a,
+#kc-form-options a {
+  color: var(--kc-purple-600);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-pf-settings a:hover,
+#kc-form-options a:hover {
+  color: var(--kc-pink-500);
+  text-decoration: underline;
+}
+
+/* Submit button */
+#kc-form-buttons {
+  margin-top: 22px;
+}
+
+#kc-login,
+.pf-c-button.pf-m-primary {
+  width: 100%;
+  padding: 13px 16px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: linear-gradient(90deg, var(--kc-purple-600) 0%, var(--kc-pink-500) 100%);
+  box-shadow: 0 10px 24px rgba(147, 51, 234, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+#kc-login:hover,
+.pf-c-button.pf-m-primary:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 14px 30px rgba(147, 51, 234, 0.45);
+  transform: translateY(-1px);
+}
+
+#kc-login:active,
+.pf-c-button.pf-m-primary:active {
+  transform: translateY(0);
+  filter: brightness(0.97);
+}
+
+/* Alerts / feedback messages */
+[class*="alert-"] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.alert-error,
+.pf-m-danger {
+  background-color: #fde8ef;
+  color: var(--kc-danger);
+  border: 1px solid #f8c1d3;
+}
+
+.alert-success {
+  background-color: #e8f9ee;
+  color: var(--kc-success);
+  border: 1px solid #bdeecb;
+}
+
+.alert-warning {
+  background-color: #fff6e0;
+  color: #b45309;
+  border: 1px solid #fbe1a6;
+}
+
+.alert-info,
+.pf-m-info {
+  background-color: #f2eafe;
+  color: var(--kc-purple-700);
+  border: 1px solid #e0caf9;
+}
+
+#input-error,
+.pf-c-form__helper-text.pf-m-error {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--kc-danger);
+}
+
+/* Registration / social providers */
+#kc-registration-container {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--kc-text-muted);
+}
+
+#kc-registration-container a {
+  color: var(--kc-purple-600);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+#kc-registration-container a:hover {
+  color: var(--kc-pink-500);
+  text-decoration: underline;
+}
+
+#kc-social-providers hr {
+  border: none;
+  border-top: 1px solid #ecdff9;
+  margin: 24px 0 16px;
+}
+
+#kc-social-providers h2 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--kc-text-muted);
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.kc-social-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 2px solid #ecdff9;
+  color: var(--kc-text-dark);
+  background: #faf7ff;
+  font-weight: 600;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.kc-social-item:hover {
+  border-color: var(--kc-purple-500);
+  background: #ffffff;
+}
+
+/* Footer links (back to app, etc.) */
+.login-pf-signup,
+#kc-info-wrapper {
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 24px;
+}
+
+.login-pf-signup a,
+#kc-info-wrapper a {
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .card-pf {
+    padding: 30px 22px 24px;
+    border-radius: 14px;
+  }
+
+  #kc-page-title {
+    font-size: 20px;
+  }
+
+  #kc-header-wrapper {
+    font-size: 20px;
+  }
 }
