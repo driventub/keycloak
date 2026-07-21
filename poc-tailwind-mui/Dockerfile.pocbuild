@@ -1,0 +1,10 @@
+# Throwaway build image: runs the full Keycloakify pipeline (npm install -> tsc -> vite build ->
+# theme .jar packaging) fully inside Docker, so it doesn't depend on Node/Maven being installed
+# locally. Not meant to be deployed — see docker/Dockerfile for the actual Keycloak image.
+FROM node:20
+RUN apt-get update && apt-get install -y --no-install-recommends maven && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY package.json ./
+RUN npm install
+COPY . .
+RUN npm run build-keycloak-theme

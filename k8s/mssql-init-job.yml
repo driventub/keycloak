@@ -1,0 +1,27 @@
+# Unlike the Postgres image (which creates POSTGRES_DB automatically), the SQL Server image only
+# provisions the 'master' database. This one-shot Job creates the 'keycloak' database that Keycloak
+# expects to already exist before it can connect. It retries until the mssql Service is reachable.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: mssql-init-db
+spec:
+  backoffLimit: 10
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: init-db
+          image: mcr.microsoft.com/mssql-tools18:latest
+          env:
+            - name: MSSQL_SA_PASSWORD
+              value: "Keycloak_2026!"
+          command:
+            - /bin/bash
+            - -c
+            - |
+              until /opt/mssql-tools18/bin/sqlcmd -C -S mssql -U sa -P "$MSSQL_SA_PASSWORD" -Q "SELECT 1" > /dev/null 2>&1; do
+                echo "waiting for mssql..."
+                sleep 5
+              done
+              /opt/mssql-tools18/bin/sqlcmd -C -S mssql -U sa -P "$MSSQL_SA_PASSWORD" -Q "IF DB_ID('keycloak') IS NULL CREATE DATABASE keycloak"

@@ -56,14 +56,20 @@ spec:
             - name: 'KC_DB_URL_DATABASE'
               value: 'keycloak'
             - name: 'KC_DB_URL_HOST'
-              value: 'postgres'
+              value: 'mssql'
+            - name: 'KC_DB_URL_PORT'
+              value: '1433'
             - name: 'KC_DB'
-              value: 'postgres'
+              value: 'mssql'
+            # trustServerCertificate is only safe here because this is the ephemeral, self-signed
+            # mssql test container above. In production, use a proper certificate instead.
+            - name: 'KC_DB_URL_PROPERTIES'
+              value: ';trustServerCertificate=true'
             # In a production environment, use a secret to store username and password to the database
             - name: 'KC_DB_PASSWORD'
-              value: 'keycloak'
+              value: 'Keycloak_2026!'
             - name: 'KC_DB_USERNAME'
-              value: 'keycloak'
+              value: 'sa'
           ports:
             - name: http
               containerPort: 8080

@@ -1,0 +1,38 @@
+# This is a deployment of SQL Server with ephemeral storage for testing: once the Pod stops, the data is lost.
+# For a production setup, replace it with a database setup that persists your data (and use a Secret for MSSQL_SA_PASSWORD).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mssql
+  labels:
+    app: mssql
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mssql
+  template:
+    metadata:
+      labels:
+        app: mssql
+    spec:
+      containers:
+        - name: mssql
+          image: mcr.microsoft.com/mssql/server:2022-latest
+          env:
+            - name: ACCEPT_EULA
+              value: "Y"
+            - name: MSSQL_PID
+              value: "Developer"
+            - name: MSSQL_SA_PASSWORD
+              value: "Keycloak_2026!"
+          ports:
+            - name: mssql
+              containerPort: 1433
+          volumeMounts:
+            # Using volume mount for SQL Server's data folder as it is otherwise not writable
+            - name: mssql-data
+              mountPath: /var/opt/mssql
+      volumes:
+        - name: mssql-data
+          emptyDir: {}

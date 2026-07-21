@@ -1,0 +1,18 @@
+# Dev mode only: runs the Vite dev server with hot reload, no real Keycloak involved.
+# Source is bind-mounted, so any change under src/ shows up immediately in the browser.
+# For a real Keycloak preview instead, see Dockerfile.preview.
+services:
+  dev:
+    image: node:20
+    working_dir: /app
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+    ports:
+      - "5174:5173"
+    environment:
+      - CHOKIDAR_USEPOLLING=1
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+
+volumes:
+  node_modules:
