@@ -1,12 +1,3 @@
-/**
- * Design tokens mirrored from Sistema-DiseñoUX/styles/theme.css (Business IT design system).
- * Keep in sync manually if the source of truth changes — light mode only, matching the
- * existing Keycloak themes which force `darkMode=false`.
- *
- * These same values are duplicated as CSS custom properties in src/styles/tailwind.css so
- * Tailwind utilities (bg-primary, text-foreground, rounded-lg, ...) and the MUI theme below
- * stay visually identical.
- */
 export const tokens = {
     color: {
         brandGreen: "#A3C243",
@@ -75,5 +66,15 @@ export const tokens = {
         // Brand green, dark-to-light diagonal — used behind the login card only. Mirrored as
         // --gradient-login in src/styles/tailwind.css for the Tailwind-side Template.
         login: "linear-gradient(135deg, #2F3A12 0%, #55651F 45%, #7A962F 70%, #A3C243 100%)"
+    },
+    // Dark-mode overrides mirrored from Sistema-DiseñoUX/styles/theme.css's ".dark" block.
+    // Only used for the Account shell chrome (sidebar/navbar/content background).
+    darkColor: {
+        background: "#151515",
+        foreground: "#E8E8E8",
+        card: "#1F1F1F",
+        border: "#2E2E2E",
+        muted: "#252525",
+        mutedForeground: "#9A9A9A"
     }
 } as const;

@@ -14,10 +14,10 @@ export default function Account(props: PageProps<Extract<KcContext, { pageId: "a
     return (
         <Template kcContext={kcContext} i18n={i18n} doUseDefaultCss={doUseDefaultCss} classes={classes} active="account">
             <Stack spacing={0.5} sx={{ mb: 3 }}>
-                <Typography variant="h5" sx={{ fontWeight: tokens.font.weight.bold, color: tokens.color.foreground }}>
+                <Typography variant="h5" sx={{ fontWeight: tokens.font.weight.bold, color: "text.primary" }}>
                     {msg("editAccountHtmlTitle")}
                 </Typography>
-                <Typography variant="body2" sx={{ color: tokens.color.mutedForeground }}>
+                <Typography variant="body2" sx={{ color: "text.secondary" }}>
                     * {msg("requiredFields")}
                 </Typography>
             </Stack>
@@ -25,7 +25,7 @@ export default function Account(props: PageProps<Extract<KcContext, { pageId: "a
             <Box component="form" action={url.accountUrl} method="post">
                 <input type="hidden" id="stateChecker" name="stateChecker" value={stateChecker} />
 
-                <Stack spacing={2.5}>
+                <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, columnGap: 3, rowGap: 2.5 }}>
                     {!realm.registrationEmailAsUsername && (
                         <TextField
                             id="username"
@@ -73,20 +73,20 @@ export default function Account(props: PageProps<Extract<KcContext, { pageId: "a
                         required
                         fullWidth
                     />
+                </Box>
 
-                    <Stack direction="row" spacing={2} alignItems="center" sx={{ pt: 1 }}>
-                        <Button type="submit" name="submitAction" value="Save" variant="contained" size="large">
-                            {msg("doSave")}
-                        </Button>
-                        <Button type="submit" name="submitAction" value="Cancel" variant="outlined" color="secondary" size="large">
-                            {msg("doCancel")}
-                        </Button>
-                        {referrer?.url && (
-                            <Link href={referrer.url} sx={{ ml: "auto" }}>
-                                {msg("backToApplication")}
-                            </Link>
-                        )}
-                    </Stack>
+                <Stack direction="row" spacing={2} alignItems="center" sx={{ pt: 4 }}>
+                    <Button type="submit" name="submitAction" value="Save" variant="contained" size="large">
+                        {msg("doSave")}
+                    </Button>
+                    <Button type="submit" name="submitAction" value="Cancel" variant="outlined" color="secondary" size="large">
+                        {msg("doCancel")}
+                    </Button>
+                    {referrer?.url && (
+                        <Link href={referrer.url} sx={{ ml: "auto" }}>
+                            {msg("backToApplication")}
+                        </Link>
+                    )}
                 </Stack>
             </Box>
         </Template>

@@ -44,27 +44,16 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
                 <div className="absolute inset-0 bg-black/50" />
             </div>
 
-            {/* Login panel — full height, docked to the right */}
             <div className="w-full md:w-2/5 shrink-0 min-h-screen flex flex-col justify-center bg-card px-6 sm:px-12 py-12">
+                <div className="flex justify-center mb-8">
+                    <img
+                        src={`${import.meta.env.BASE_URL}img/logo-ioc-sin-fondo.png`}
+                        alt="Logo IOC"
+                        className="w-70 h-auto mx-auto"
+                    />
+                </div>
+
                 <div className="flex flex-col gap-5">
-                    <div
-                        className="flex justify-center"
-                    >
-                        <img 
-                            src={`${import.meta.env.BASE_URL}img/logo-ioc-sin-fondo.png`} 
-                            alt="Logo IOC"
-                            className="w-70 h-auto mx-auto"
-                        />
-
-                    </div>
-                    {/* <Typography
-                        variant="h5"
-                        sx={{ fontWeight: tokens.font.weight.bold, color: tokens.color.foreground, mb: 1 }}
-                        dangerouslySetInnerHTML={{
-                            __html: kcSanitize(realm.displayNameHtml || realm.name)
-                        }}
-                    /> */}
-
                     {headerNode && (
                         <Typography
                             variant="h5"

@@ -17,7 +17,22 @@ export const { getKcContextMock } = createGetKcContextMock({
     kcContextExtension,
     kcContextExtensionPerPage,
     overrides: {},
-    overridesPerPage: {}
+    overridesPerPage: {
+        "login.ftl": {
+            social: {
+                displayInfo: true,
+                providers: [
+                    {
+                        loginUrl: "#",
+                        alias: "microsoft",
+                        providerId: "microsoft",
+                        displayName: "Microsoft",
+                        iconClasses: ""
+                    }
+                ]
+            }
+        }
+    }
 });
 
 export function createKcPageStory<PageId extends KcContext["pageId"]>(params: {

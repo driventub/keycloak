@@ -17,7 +17,24 @@ export const { getKcContextMock } = createGetKcContextMock({
     kcContextExtension,
     kcContextExtensionPerPage,
     overrides: {},
-    overridesPerPage: {}
+    overridesPerPage: {
+        // Lets the Login story preview the "Sign in with Microsoft" button without a real
+        // Identity Provider configured in Keycloak.
+        "login.ftl": {
+            social: {
+                displayInfo: true,
+                providers: [
+                    {
+                        loginUrl: "#",
+                        alias: "microsoft",
+                        providerId: "microsoft",
+                        displayName: "Microsoft",
+                        iconClasses: ""
+                    }
+                ]
+            }
+        }
+    }
 });
 
 export function createKcPageStory<PageId extends KcContext["pageId"]>(params: {

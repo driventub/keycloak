@@ -1,10 +1,7 @@
-/* Tailwind v4, imported without the "preflight" reset layer: MUI's <CssBaseline /> already
-   provides a reset, and running both would fight over element defaults (buttons, inputs, h1-h6). */
 @import "tailwindcss/theme" layer(theme);
 @import "tailwindcss/utilities" layer(utilities);
+@custom-variant dark (&:is(.dark *));
 
-/* Design tokens mirrored from Sistema-DiseñoUX/styles/theme.css — see src/theme/tokens.ts
-   for the single TypeScript source consumed by the MUI theme. */
 :root {
     --color-background: #ffffff;
     --color-foreground: #606161;
@@ -22,8 +19,6 @@
     --color-warning: #f59e0b;
     --color-info: #3b82f6;
     --color-border: #e5e5e5;
-    /* Brand green, dark-to-light diagonal — used behind the login card only. Mirrored in
-       src/theme/tokens.ts (tokens.gradient.login) for the MUI-side Template. */
     --gradient-login: linear-gradient(135deg, #2f3a12 0%, #55651f 45%, #7a962f 70%, #a3c243 100%);
 }
 

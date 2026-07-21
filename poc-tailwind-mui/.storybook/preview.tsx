@@ -1,6 +1,5 @@
 import type { Preview } from "@storybook/react";
-import { ThemeProvider, CssBaseline } from "@mui/material";
-import { muiTheme } from "../src/theme/muiTheme";
+import { ColorModeProvider } from "../src/theme/ColorMode";
 import "../src/styles/tailwind.css";
 
 const preview: Preview = {
@@ -12,14 +11,7 @@ const preview: Preview = {
             }
         }
     },
-    decorators: [
-        Story => (
-            <ThemeProvider theme={muiTheme}>
-                <CssBaseline />
-                <Story />
-            </ThemeProvider>
-        )
-    ]
+    decorators: [Story => <ColorModeProvider><Story /></ColorModeProvider>]
 };
 
 export default preview;

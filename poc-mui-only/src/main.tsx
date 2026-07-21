@@ -1,20 +1,18 @@
 import { createRoot } from "react-dom/client";
 import { StrictMode } from "react";
-import { ThemeProvider, CssBaseline } from "@mui/material";
 import { KcPage } from "./kc.gen";
-import { muiTheme } from "./theme/muiTheme";
+import { ColorModeProvider } from "./theme/ColorMode";
 
 function render() {
     createRoot(document.getElementById("root")!).render(
         <StrictMode>
-            <ThemeProvider theme={muiTheme}>
-                <CssBaseline />
+            <ColorModeProvider>
                 {!window.kcContext ? (
                     <h1>No Keycloak Context</h1>
                 ) : (
                     <KcPage kcContext={window.kcContext} />
                 )}
-            </ThemeProvider>
+            </ColorModeProvider>
         </StrictMode>
     );
 }

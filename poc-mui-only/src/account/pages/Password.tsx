@@ -51,10 +51,10 @@ export default function Password(props: PageProps<Extract<KcContext, { pageId: "
             active="password"
         >
             <Stack spacing={0.5} sx={{ mb: 3 }}>
-                <Typography variant="h5" sx={{ fontWeight: tokens.font.weight.bold, color: tokens.color.foreground }}>
+                <Typography variant="h5" sx={{ fontWeight: tokens.font.weight.bold, color: "text.primary" }}>
                     {msg("changePasswordHtmlTitle")}
                 </Typography>
-                <Typography variant="body2" sx={{ color: tokens.color.mutedForeground }}>
+                <Typography variant="body2" sx={{ color: "text.secondary" }}>
                     {msg("allFieldsRequired")}
                 </Typography>
             </Stack>
@@ -71,21 +71,22 @@ export default function Password(props: PageProps<Extract<KcContext, { pageId: "
                 />
                 <input type="hidden" id="stateChecker" name="stateChecker" value={stateChecker} />
 
-                <Stack spacing={2.5}>
-                    {password.passwordSet && (
-                        <TextField
-                            id="password"
-                            name="password"
-                            type="password"
-                            label={msg("password")}
-                            autoFocus
-                            autoComplete="current-password"
-                            value={currentPassword}
-                            onChange={event => setCurrentPassword(event.target.value)}
-                            fullWidth
-                        />
-                    )}
+                {password.passwordSet && (
+                    <TextField
+                        id="password"
+                        name="password"
+                        type="password"
+                        label={msg("password")}
+                        autoFocus
+                        autoComplete="current-password"
+                        value={currentPassword}
+                        onChange={event => setCurrentPassword(event.target.value)}
+                        fullWidth
+                        sx={{ mb: 2.5 }}
+                    />
+                )}
 
+                <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, columnGap: 3, rowGap: 2.5 }}>
                     <TextField
                         id="password-new"
                         name="password-new"
@@ -127,20 +128,20 @@ export default function Password(props: PageProps<Extract<KcContext, { pageId: "
                         }}
                         fullWidth
                     />
+                </Box>
 
-                    <Box sx={{ pt: 1 }}>
-                        <Button
-                            disabled={newPasswordError !== "" || newPasswordConfirmError !== ""}
-                            type="submit"
-                            name="submitAction"
-                            value="Save"
-                            variant="contained"
-                            size="large"
-                        >
-                            {msg("doSave")}
-                        </Button>
-                    </Box>
-                </Stack>
+                <Box sx={{ pt: 4 }}>
+                    <Button
+                        disabled={newPasswordError !== "" || newPasswordConfirmError !== ""}
+                        type="submit"
+                        name="submitAction"
+                        value="Save"
+                        variant="contained"
+                        size="large"
+                    >
+                        {msg("doSave")}
+                    </Button>
+                </Box>
             </Box>
         </Template>
     );

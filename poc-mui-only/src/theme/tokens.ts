@@ -1,8 +1,3 @@
-/**
- * Design tokens mirrored from Sistema-DiseñoUX/styles/theme.css (Business IT design system).
- * Keep in sync manually if the source of truth changes — light mode only, matching the
- * existing Keycloak themes which force `darkMode=false`.
- */
 export const tokens = {
     color: {
         brandGreen: "#A3C243",
@@ -68,7 +63,15 @@ export const tokens = {
         slow: "300ms ease-in-out"
     },
     gradient: {
-        // Brand green, dark-to-light diagonal — used behind the login card only.
         login: "linear-gradient(135deg, #2F3A12 0%, #55651F 45%, #7A962F 70%, #A3C243 100%)"
+    },
+
+    darkColor: {
+        background: "#151515",
+        foreground: "#E8E8E8",
+        card: "#1F1F1F",
+        border: "#2E2E2E",
+        muted: "#252525",
+        mutedForeground: "#9A9A9A"
     }
 } as const;

@@ -14,10 +14,10 @@ export default function Account(props: PageProps<Extract<KcContext, { pageId: "a
     return (
         <Template kcContext={kcContext} i18n={i18n} doUseDefaultCss={doUseDefaultCss} classes={classes} active="account">
             <div className="flex flex-col gap-1 mb-6">
-                <Typography variant="h5" sx={{ fontWeight: tokens.font.weight.bold, color: tokens.color.foreground }}>
+                <Typography variant="h5" sx={{ fontWeight: tokens.font.weight.bold, color: "text.primary" }}>
                     {msg("editAccountHtmlTitle")}
                 </Typography>
-                <Typography variant="body2" sx={{ color: tokens.color.mutedForeground }}>
+                <Typography variant="body2" sx={{ color: "text.secondary" }}>
                     * {msg("requiredFields")}
                 </Typography>
             </div>
@@ -25,7 +25,7 @@ export default function Account(props: PageProps<Extract<KcContext, { pageId: "a
             <form action={url.accountUrl} method="post">
                 <input type="hidden" id="stateChecker" name="stateChecker" value={stateChecker} />
 
-                <div className="flex flex-col gap-5">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
                     {!realm.registrationEmailAsUsername && (
                         <TextField
                             id="username"
@@ -73,20 +73,20 @@ export default function Account(props: PageProps<Extract<KcContext, { pageId: "a
                         required
                         fullWidth
                     />
+                </div>
 
-                    <div className="flex flex-row items-center gap-4 pt-1">
-                        <Button type="submit" name="submitAction" value="Save" variant="contained" size="large">
-                            {msg("doSave")}
-                        </Button>
-                        <Button type="submit" name="submitAction" value="Cancel" variant="outlined" color="secondary" size="large">
-                            {msg("doCancel")}
-                        </Button>
-                        {referrer?.url && (
-                            <Link href={referrer.url} className="ml-auto">
-                                {msg("backToApplication")}
-                            </Link>
-                        )}
-                    </div>
+                <div className="flex flex-row items-center gap-4 pt-8">
+                    <Button type="submit" name="submitAction" value="Save" variant="contained" size="large">
+                        {msg("doSave")}
+                    </Button>
+                    <Button type="submit" name="submitAction" value="Cancel" variant="outlined" color="secondary" size="large">
+                        {msg("doCancel")}
+                    </Button>
+                    {referrer?.url && (
+                        <Link href={referrer.url} className="ml-auto">
+                            {msg("backToApplication")}
+                        </Link>
+                    )}
                 </div>
             </form>
         </Template>

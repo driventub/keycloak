@@ -48,7 +48,7 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
                     backgroundPosition: "left center"
                 }}
             >
-                <Box sx={{ position: "absolute", inset: 0, backgroundColor: "rgba(15, 20, 5, 0.55)" }} />
+                <Box sx={{ position: "absolute", inset: 0, backgroundColor: "rgba(0, 0, 0, 0.5)" }} />
             </Box>
 
             {/* Login panel — full height, docked to the right */}
@@ -65,30 +65,25 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
                     py: 6
                 }}
             >
-                <Stack spacing={2.5}>
+                {/* Kept outside the Stack below: MUI's Stack resets margin to 0 on every direct
+                    child (higher specificity than this Box's own sx), so mb here would be
+                    silently overridden if it were a Stack child. */}
+                <Box
+                    sx={{
+                        display: "flex",
+                        justifyContent: "center",
+                        mb: 4
+                    }}
+                >
                     <Box
-                        sx={{
-                            display: "flex",
-                            justifyContent: "center",
-                            mb: 4
-                        }}
-                    >
-                        <Box
-                            component="img"
-                            src={`${import.meta.env.BASE_URL}img/logo-ioc-sin-fondo.png`}
-                            alt="Logo"
-                            sx={{ width: 280, height: "auto"}}
+                        component="img"
+                        src={`${import.meta.env.BASE_URL}img/logo-ioc-sin-fondo.png`}
+                        alt="Logo"
+                        sx={{ width: 280, height: "auto" }}
+                    />
+                </Box>
 
-                        />
-                    </Box>
-                    {/* <Typography
-                        variant="h5"
-                        sx={{ fontWeight: tokens.font.weight.bold, color: tokens.color.foreground, mb: 1 }}
-                        dangerouslySetInnerHTML={{
-                            __html: kcSanitize(realm.displayNameHtml || realm.name)
-                        }}
-                    /> */}
-
+                <Stack spacing={2.5}>
                     {headerNode && (
                         <Typography
                             variant="h5"

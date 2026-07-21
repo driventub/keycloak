@@ -38,12 +38,16 @@ export default function Login(props: PageProps<Extract<KcContext, { pageId: "log
             }
             socialProvidersNode={
                 realm.password && social?.providers !== undefined && social.providers.length !== 0 ? (
-                    <div className="flex flex-col gap-2 mt-2">
-                        {social.providers.map(p => (
-                            <Button key={p.alias} variant="outlined" color="secondary" fullWidth href={p.loginUrl}>
-                                {p.displayName}
-                            </Button>
-                        ))}
+                    <div className="flex flex-col gap-2">
+                        {social.providers.map(p =>
+                            p.alias === "microsoft" ? (
+                                <MicrosoftSignInButton key={p.alias} loginUrl={p.loginUrl} />
+                            ) : (
+                                <Button key={p.alias} variant="outlined" color="secondary" fullWidth href={p.loginUrl}>
+                                    {p.displayName}
+                                </Button>
+                            )
+                        )}
                     </div>
                 ) : null
             }
@@ -119,6 +123,38 @@ export default function Login(props: PageProps<Extract<KcContext, { pageId: "log
                 </form>
             )}
         </Template>
+    );
+}
+
+function MicrosoftLogo() {
+    return (
+        <svg width="18" height="18" viewBox="0 0 21 21" aria-hidden="true" focusable="false">
+            <rect x="1" y="1" width="9" height="9" fill="#F25022" />
+            <rect x="11" y="1" width="9" height="9" fill="#7FBA00" />
+            <rect x="1" y="11" width="9" height="9" fill="#00A4EF" />
+            <rect x="11" y="11" width="9" height="9" fill="#FFB900" />
+        </svg>
+    );
+}
+
+function MicrosoftSignInButton(props: { loginUrl: string }) {
+    return (
+        <Button
+            href={props.loginUrl}
+            fullWidth
+            startIcon={<MicrosoftLogo />}
+            sx={{
+                justifyContent: "center",
+                gap: 1,
+                backgroundColor: "#ffffff",
+                border: "1px solid #8c8c8c",
+                color: "#5e5e5e",
+                fontFamily: "'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif",
+                "&:hover": { backgroundColor: "#f3f3f3", border: "1px solid #8c8c8c" }
+            }}
+        >
+            Sign in with Microsoft
+        </Button>
     );
 }
 
