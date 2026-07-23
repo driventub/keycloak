@@ -13,7 +13,8 @@ import {
     Link,
     InputAdornment,
     Stack,
-    Typography
+    Typography,
+    Divider
 } from "@mui/material";
 
 export default function Login(props: PageProps<Extract<KcContext, { pageId: "login.ftl" }>, I18n>) {
@@ -49,6 +50,9 @@ export default function Login(props: PageProps<Extract<KcContext, { pageId: "log
             socialProvidersNode={
                 realm.password && social?.providers !== undefined && social.providers.length !== 0 ? (
                     <Stack spacing={1} sx={{ mt: 1 }}>
+                        <Divider sx={{ color: "text.secondary", fontSize: 14, "&::before, &::after": { borderColor: "divider" } }}>
+                            or
+                        </Divider>
                         {social.providers.map(p =>
                             p.alias === "microsoft" ? (
                                 <MicrosoftSignInButton key={p.alias} loginUrl={p.loginUrl} />
@@ -73,7 +77,7 @@ export default function Login(props: PageProps<Extract<KcContext, { pageId: "log
                         return true;
                     }}
                 >
-                    <Stack spacing={2.5}>
+                    <Stack spacing={2}>
                         {!usernameHidden && (
                             <TextField
                                 id="username"
@@ -104,19 +108,21 @@ export default function Login(props: PageProps<Extract<KcContext, { pageId: "log
                             i18n={i18n}
                         />
 
-                        <Stack direction="row" justifyContent="space-between" alignItems="center" flexWrap="wrap">
-                            {realm.rememberMe && !usernameHidden && (
-                                <FormControlLabel
-                                    control={<Checkbox id="rememberMe" name="rememberMe" defaultChecked={!!login.rememberMe} />}
-                                    label={msg("rememberMe")}
-                                />
-                            )}
-                            {realm.resetPasswordAllowed && (
-                                <Link href={url.loginResetCredentialsUrl} variant="body2">
-                                    {msg("doForgotPassword")}
-                                </Link>
-                            )}
-                        </Stack>
+                        {((realm.rememberMe && !usernameHidden) || realm.resetPasswordAllowed) && (
+                            <Stack direction="row" justifyContent="space-between" alignItems="center" flexWrap="wrap">
+                                {realm.rememberMe && !usernameHidden && (
+                                    <FormControlLabel
+                                        control={<Checkbox id="rememberMe" name="rememberMe" defaultChecked={!!login.rememberMe} />}
+                                        label={msg("rememberMe")}
+                                    />
+                                )}
+                                {realm.resetPasswordAllowed && (
+                                    <Link href={url.loginResetCredentialsUrl} variant="body2">
+                                        {msg("doForgotPassword")}
+                                    </Link>
+                                )}
+                            </Stack>
+                        )}
 
                         <input type="hidden" name="credentialId" value={auth.selectedCredential} />
                         <Button

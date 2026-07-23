@@ -2,8 +2,9 @@ import { useState } from "react";
 import type { PageProps } from "keycloakify/account/pages/PageProps";
 import type { KcContext } from "../KcContext";
 import type { I18n } from "../i18n";
-import { Box, Stack, TextField, Button, Typography } from "@mui/material";
-import { tokens } from "../../theme/tokens";
+import { Box, TextField } from "@mui/material";
+import { PageHeader } from "../components/PageHeader";
+import { FormActions } from "../components/FormActions";
 
 export default function Password(props: PageProps<Extract<KcContext, { pageId: "password.ftl" }>, I18n>) {
     const { kcContext, i18n, doUseDefaultCss, Template, classes } = props;
@@ -50,14 +51,7 @@ export default function Password(props: PageProps<Extract<KcContext, { pageId: "
             classes={classes}
             active="password"
         >
-            <Stack spacing={0.5} sx={{ mb: 3 }}>
-                <Typography variant="h5" sx={{ fontWeight: tokens.font.weight.bold, color: "text.primary" }}>
-                    {msg("changePasswordHtmlTitle")}
-                </Typography>
-                <Typography variant="body2" sx={{ color: "text.secondary" }}>
-                    {msg("allFieldsRequired")}
-                </Typography>
-            </Stack>
+            <PageHeader title={msg("changePasswordHtmlTitle")} description={msg("allFieldsRequired")} />
 
             <Box component="form" action={url.passwordUrl} method="post">
                 <input
@@ -130,18 +124,10 @@ export default function Password(props: PageProps<Extract<KcContext, { pageId: "
                     />
                 </Box>
 
-                <Box sx={{ pt: 4 }}>
-                    <Button
-                        disabled={newPasswordError !== "" || newPasswordConfirmError !== ""}
-                        type="submit"
-                        name="submitAction"
-                        value="Save"
-                        variant="contained"
-                        size="large"
-                    >
-                        {msg("doSave")}
-                    </Button>
-                </Box>
+                <FormActions
+                    saveLabel={msg("doSave")}
+                    saveDisabled={newPasswordError !== "" || newPasswordConfirmError !== ""}
+                />
             </Box>
         </Template>
     );

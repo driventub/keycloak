@@ -1,0 +1,15 @@
+import type { Meta, StoryObj } from "../../kc.gen";
+import { createKcPageStory } from "../KcPageStory";
+
+const { KcPageStory } = createKcPageStory({ pageId: "log.ftl" });
+
+const meta = {
+    title: "account/Log",
+    component: KcPageStory
+} satisfies Meta<typeof KcPageStory>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};

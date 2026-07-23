@@ -31,6 +31,7 @@ import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import type { I18n } from "./i18n";
 import type { KcContext } from "./KcContext";
 import { tokens } from "../theme/tokens";
+import { getRealmNameFromAccountUrl } from "./realmName";
 
 export default function Template(props: TemplateProps<KcContext, I18n>) {
     const { kcContext, i18n, doUseDefaultCss, active, children } = props;
@@ -121,6 +122,8 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
             icon: <FolderSharedOutlinedIcon fontSize="small" />
         }
     ];
+
+    const realmName = getRealmNameFromAccountUrl(url.accountUrl) ?? msgStr("accountManagementTitle");
 
     const displayName = [account.firstName, account.lastName].filter(Boolean).join(" ") || account.username || "";
     const initials =
@@ -233,7 +236,7 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
                     }}
                 >
                     <Typography variant="h6" sx={{ fontWeight: tokens.font.weight.semibold, color: colors.foreground }}>
-                        Integral Operation Center
+                        {realmName}
                     </Typography>
 
                     <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>

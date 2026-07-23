@@ -2,8 +2,9 @@ import { useState } from "react";
 import type { PageProps } from "keycloakify/account/pages/PageProps";
 import type { KcContext } from "../KcContext";
 import type { I18n } from "../i18n";
-import { TextField, Button, Typography } from "@mui/material";
-import { tokens } from "../../theme/tokens";
+import { TextField } from "@mui/material";
+import { PageHeader } from "../components/PageHeader";
+import { FormActions } from "../components/FormActions";
 
 export default function Password(props: PageProps<Extract<KcContext, { pageId: "password.ftl" }>, I18n>) {
     const { kcContext, i18n, doUseDefaultCss, Template, classes } = props;
@@ -50,14 +51,7 @@ export default function Password(props: PageProps<Extract<KcContext, { pageId: "
             classes={classes}
             active="password"
         >
-            <div className="flex flex-col gap-1 mb-6">
-                <Typography variant="h5" sx={{ fontWeight: tokens.font.weight.bold, color: "text.primary" }}>
-                    {msg("changePasswordHtmlTitle")}
-                </Typography>
-                <Typography variant="body2" sx={{ color: "text.secondary" }}>
-                    {msg("allFieldsRequired")}
-                </Typography>
-            </div>
+            <PageHeader title={msg("changePasswordHtmlTitle")} description={msg("allFieldsRequired")} />
 
             <form action={url.passwordUrl} method="post">
                 <input
@@ -82,11 +76,10 @@ export default function Password(props: PageProps<Extract<KcContext, { pageId: "
                         value={currentPassword}
                         onChange={event => setCurrentPassword(event.target.value)}
                         fullWidth
-                        className="mb-5"
                     />
                 )}
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5 mt-5">
                     <TextField
                         id="password-new"
                         name="password-new"
@@ -130,18 +123,10 @@ export default function Password(props: PageProps<Extract<KcContext, { pageId: "
                     />
                 </div>
 
-                <div className="pt-8">
-                    <Button
-                        disabled={newPasswordError !== "" || newPasswordConfirmError !== ""}
-                        type="submit"
-                        name="submitAction"
-                        value="Save"
-                        variant="contained"
-                        size="large"
-                    >
-                        {msg("doSave")}
-                    </Button>
-                </div>
+                <FormActions
+                    saveLabel={msg("doSave")}
+                    saveDisabled={newPasswordError !== "" || newPasswordConfirmError !== ""}
+                />
             </form>
         </Template>
     );

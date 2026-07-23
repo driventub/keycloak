@@ -4,7 +4,7 @@ import type { PageProps } from "keycloakify/login/pages/PageProps";
 import type { KcContext } from "../KcContext";
 import type { I18n } from "../i18n";
 import { useScript } from "keycloakify/login/pages/Login.useScript";
-import { TextField, Button, Checkbox, FormControlLabel, Link, InputAdornment, Typography } from "@mui/material";
+import { TextField, Button, Checkbox, FormControlLabel, Link, InputAdornment, Typography, Divider } from "@mui/material";
 
 export default function Login(props: PageProps<Extract<KcContext, { pageId: "login.ftl" }>, I18n>) {
     const { kcContext, i18n, doUseDefaultCss, Template, classes } = props;
@@ -38,7 +38,10 @@ export default function Login(props: PageProps<Extract<KcContext, { pageId: "log
             }
             socialProvidersNode={
                 realm.password && social?.providers !== undefined && social.providers.length !== 0 ? (
-                    <div className="flex flex-col gap-2">
+                    <div className="flex flex-col gap-2 mt-2">
+                        <Divider sx={{ color: "text.secondary", fontSize: 14, "&::before, &::after": { borderColor: "divider" } }}>
+                            or
+                        </Divider>
                         {social.providers.map(p =>
                             p.alias === "microsoft" ? (
                                 <MicrosoftSignInButton key={p.alias} loginUrl={p.loginUrl} />
@@ -62,7 +65,7 @@ export default function Login(props: PageProps<Extract<KcContext, { pageId: "log
                         return true;
                     }}
                 >
-                    <div className="flex flex-col gap-5">
+                    <div className="flex flex-col gap-4">
                         {!usernameHidden && (
                             <TextField
                                 id="username"
@@ -93,19 +96,21 @@ export default function Login(props: PageProps<Extract<KcContext, { pageId: "log
                             i18n={i18n}
                         />
 
-                        <div className="flex flex-row flex-wrap items-center justify-between">
-                            {realm.rememberMe && !usernameHidden && (
-                                <FormControlLabel
-                                    control={<Checkbox id="rememberMe" name="rememberMe" defaultChecked={!!login.rememberMe} />}
-                                    label={msg("rememberMe")}
-                                />
-                            )}
-                            {realm.resetPasswordAllowed && (
-                                <Link href={url.loginResetCredentialsUrl} variant="body2">
-                                    {msg("doForgotPassword")}
-                                </Link>
-                            )}
-                        </div>
+                        {((realm.rememberMe && !usernameHidden) || realm.resetPasswordAllowed) && (
+                            <div className="flex flex-row flex-wrap items-center justify-between">
+                                {realm.rememberMe && !usernameHidden && (
+                                    <FormControlLabel
+                                        control={<Checkbox id="rememberMe" name="rememberMe" defaultChecked={!!login.rememberMe} />}
+                                        label={msg("rememberMe")}
+                                    />
+                                )}
+                                {realm.resetPasswordAllowed && (
+                                    <Link href={url.loginResetCredentialsUrl} variant="body2">
+                                        {msg("doForgotPassword")}
+                                    </Link>
+                                )}
+                            </div>
+                        )}
 
                         <input type="hidden" name="credentialId" value={auth.selectedCredential} />
                         <Button

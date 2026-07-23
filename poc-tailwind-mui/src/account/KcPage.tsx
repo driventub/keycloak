@@ -5,6 +5,11 @@ import { useI18n } from "./i18n";
 import DefaultPage from "keycloakify/account/DefaultPage";
 import Account from "./pages/Account";
 import Password from "./pages/Password";
+import Totp from "./pages/Totp";
+import Sessions from "./pages/Sessions";
+import Applications from "./pages/Applications";
+import Log from "./pages/Log";
+import FederatedIdentity from "./pages/FederatedIdentity";
 import Template from "./Template";
 
 export default function KcPage(props: { kcContext: KcContext }) {
@@ -25,8 +30,29 @@ export default function KcPage(props: { kcContext: KcContext }) {
                         return (
                             <Password kcContext={kcContext} i18n={i18n} classes={classes} Template={Template} doUseDefaultCss={false} />
                         );
-                    // Not yet ported: still uses Keycloak's default classes for the inner content,
-                    // but already wrapped in our own Template (Sidebar + Navbar + Card shell).
+                    case "totp.ftl":
+                        return (
+                            <Totp kcContext={kcContext} i18n={i18n} classes={classes} Template={Template} doUseDefaultCss={false} />
+                        );
+                    case "sessions.ftl":
+                        return (
+                            <Sessions kcContext={kcContext} i18n={i18n} classes={classes} Template={Template} doUseDefaultCss={false} />
+                        );
+                    case "applications.ftl":
+                        return (
+                            <Applications kcContext={kcContext} i18n={i18n} classes={classes} Template={Template} doUseDefaultCss={false} />
+                        );
+                    case "log.ftl":
+                        return (
+                            <Log kcContext={kcContext} i18n={i18n} classes={classes} Template={Template} doUseDefaultCss={false} />
+                        );
+                    case "federatedIdentity.ftl":
+                        return (
+                            <FederatedIdentity kcContext={kcContext} i18n={i18n} classes={classes} Template={Template} doUseDefaultCss={false} />
+                        );
+                    // Not yet ported: e.g. resources.ftl (User-Managed Access / "My resources"),
+                    // only relevant when the realm has UMA enabled. Still uses Keycloak's default
+                    // classes for the inner content, but already wrapped in our own Template.
                     default:
                         return (
                             <DefaultPage

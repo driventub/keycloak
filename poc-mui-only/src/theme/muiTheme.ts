@@ -69,6 +69,36 @@ export function getMuiTheme(mode: "light" | "dark") {
                         borderRadius: tokens.radius.lg
                     }
                 }
+            },
+            MuiTableContainer: {
+                styleOverrides: {
+                    root: {
+                        border: `1px solid ${palette.border}`,
+                        borderRadius: tokens.radius.md
+                    }
+                }
+            },
+            MuiTableCell: {
+                styleOverrides: {
+                    root: {
+                        borderColor: palette.border,
+                        fontSize: tokens.font.size.sm
+                    },
+                    head: {
+                        fontWeight: tokens.font.weight.semibold,
+                        backgroundColor: palette.muted,
+                        color: palette.foreground
+                    }
+                }
+            },
+            MuiTableRow: {
+                styleOverrides: {
+                    root: {
+                        "&:last-child td": {
+                            borderBottom: 0
+                        }
+                    }
+                }
             }
         }
     });

@@ -31,6 +31,7 @@ import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import type { I18n } from "./i18n";
 import type { KcContext } from "./KcContext";
 import { tokens } from "../theme/tokens";
+import { getRealmNameFromAccountUrl } from "./realmName";
 
 /**
  * Full custom replacement for Keycloakify's default account Template — mirrors the
@@ -136,6 +137,8 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
         }
     ];
 
+    const realmName = getRealmNameFromAccountUrl(url.accountUrl) ?? msgStr("accountManagementTitle");
+
     const displayName = [account.firstName, account.lastName].filter(Boolean).join(" ") || account.username || "";
     const initials =
         ((account.firstName?.[0] ?? "") + (account.lastName?.[0] ?? "")).toUpperCase() ||
@@ -201,10 +204,8 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
             <div className="flex-1 flex flex-col min-w-0">
                 {/* Navbar */}
                 <header className="sticky top-0 z-40 h-14 px-6 flex items-center justify-between bg-card border-b border-border dark:bg-[#1F1F1F] dark:border-[#2E2E2E]">
-                    {/* <span className="font-semibold text-foreground font-">Integral Operation Center</span> */}
-
                     <Typography variant="h6" sx={{ fontWeight: tokens.font.weight.semibold, color: "text.primary" }}>
-                        Integral Operation Center
+                        {realmName}
                     </Typography>
 
                     <div className="flex items-center gap-2">

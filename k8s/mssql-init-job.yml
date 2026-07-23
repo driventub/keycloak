@@ -12,7 +12,10 @@ spec:
       restartPolicy: OnFailure
       containers:
         - name: init-db
-          image: mcr.microsoft.com/mssql-tools18:latest
+          # mcr.microsoft.com/mssql-tools18 doesn't exist as its own repo anymore — sqlcmd/mssql-tools18
+          # now ships bundled inside the server image itself, so we reuse the same image as mssql-deployment.yml
+          # (already cached in minikube from that Deployment, so this doesn't even need a fresh pull).
+          image: mcr.microsoft.com/mssql/server:2022-latest
           env:
             - name: MSSQL_SA_PASSWORD
               value: "Keycloak_2026!"

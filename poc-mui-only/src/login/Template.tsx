@@ -6,6 +6,7 @@ import { Box, Stack, Typography, Alert } from "@mui/material";
 import type { I18n } from "./i18n";
 import type { KcContext } from "./KcContext";
 import { tokens } from "../theme/tokens";
+import { getRealmLogoFileName } from "./realmBranding";
 
 export default function Template(props: TemplateProps<KcContext, I18n>) {
     const {
@@ -35,13 +36,13 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
     }
 
     return (
-        <Box sx={{ minHeight: "100vh", display: "flex" }}>
-            {/* Background photo + dark overlay — hidden on small screens */}
+        <Box sx={{ height: "100vh", display: "flex", overflow: "hidden" }}>
             <Box
                 sx={{
                     display: { xs: "none", md: "block" },
                     position: "relative",
                     width: { md: "60%" },
+                    height: "100%",
                     flexShrink: 0,
                     backgroundImage: `url(${import.meta.env.BASE_URL}img/Fondo-BIT.jpg)`,
                     backgroundSize: "cover",
@@ -51,47 +52,52 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
                 <Box sx={{ position: "absolute", inset: 0, backgroundColor: "rgba(0, 0, 0, 0.5)" }} />
             </Box>
 
-            {/* Login panel — full height, docked to the right */}
             <Box
                 sx={{
                     width: { xs: "100%", md: "40%" },
                     flexShrink: 0,
-                    minHeight: "100vh",
+                    height: "100%",
+                    overflowY: "auto",
                     display: "flex",
                     flexDirection: "column",
-                    justifyContent: "center",
                     backgroundColor: tokens.color.card,
                     px: { xs: 3, sm: 6 },
                     py: 6
                 }}
             >
-                {/* Kept outside the Stack below: MUI's Stack resets margin to 0 on every direct
-                    child (higher specificity than this Box's own sx), so mb here would be
-                    silently overridden if it were a Stack child. */}
                 <Box
                     sx={{
                         display: "flex",
                         justifyContent: "center",
-                        mb: 4
+                        mb: 2
                     }}
                 >
                     <Box
                         component="img"
-                        src={`${import.meta.env.BASE_URL}img/logo-ioc-sin-fondo.png`}
+                        src={`${import.meta.env.BASE_URL}img/${getRealmLogoFileName(realm.name)}`}
                         alt="Logo"
                         sx={{ width: 280, height: "auto" }}
                     />
                 </Box>
 
                 <Stack spacing={2.5}>
-                    {headerNode && (
-                        <Typography
-                            variant="h5"
-                            sx={{ fontWeight: tokens.font.weight.semibold, color: tokens.color.foreground }}
-                        >
-                            {headerNode}
+                    <Box>
+                        <Typography variant="h4" sx={{ fontWeight: tokens.font.weight.bold, color: tokens.color.foreground }}>
+                            Welcome to{" "}
+                            <Box
+                                component="span"
+                                sx={{ fontWeight: tokens.font.weight.bold }}
+                                dangerouslySetInnerHTML={{
+                                    __html: kcSanitize(realm.displayNameHtml || realm.name)
+                                }}
+                            />
                         </Typography>
-                    )}
+                        {headerNode && (
+                            <Typography variant="body1" sx={{ color: tokens.color.mutedForeground, mt: 0.5 }}>
+                                {headerNode}
+                            </Typography>
+                        )}
+                    </Box>
 
                     {displayMessage && message !== undefined && (
                         <Alert severity={message.type}>

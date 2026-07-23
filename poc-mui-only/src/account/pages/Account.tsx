@@ -1,8 +1,9 @@
 import type { PageProps } from "keycloakify/account/pages/PageProps";
 import type { KcContext } from "../KcContext";
 import type { I18n } from "../i18n";
-import { Box, Stack, TextField, Button, Typography, Link } from "@mui/material";
-import { tokens } from "../../theme/tokens";
+import { Box, TextField } from "@mui/material";
+import { PageHeader } from "../components/PageHeader";
+import { FormActions } from "../components/FormActions";
 
 export default function Account(props: PageProps<Extract<KcContext, { pageId: "account.ftl" }>, I18n>) {
     const { kcContext, i18n, doUseDefaultCss, Template, classes } = props;
@@ -13,14 +14,7 @@ export default function Account(props: PageProps<Extract<KcContext, { pageId: "a
 
     return (
         <Template kcContext={kcContext} i18n={i18n} doUseDefaultCss={doUseDefaultCss} classes={classes} active="account">
-            <Stack spacing={0.5} sx={{ mb: 3 }}>
-                <Typography variant="h5" sx={{ fontWeight: tokens.font.weight.bold, color: "text.primary" }}>
-                    {msg("editAccountHtmlTitle")}
-                </Typography>
-                <Typography variant="body2" sx={{ color: "text.secondary" }}>
-                    * {msg("requiredFields")}
-                </Typography>
-            </Stack>
+            <PageHeader title={msg("editAccountHtmlTitle")} description={<>* {msg("requiredFields")}</>} />
 
             <Box component="form" action={url.accountUrl} method="post">
                 <input type="hidden" id="stateChecker" name="stateChecker" value={stateChecker} />
@@ -75,19 +69,12 @@ export default function Account(props: PageProps<Extract<KcContext, { pageId: "a
                     />
                 </Box>
 
-                <Stack direction="row" spacing={2} alignItems="center" sx={{ pt: 4 }}>
-                    <Button type="submit" name="submitAction" value="Save" variant="contained" size="large">
-                        {msg("doSave")}
-                    </Button>
-                    <Button type="submit" name="submitAction" value="Cancel" variant="outlined" color="secondary" size="large">
-                        {msg("doCancel")}
-                    </Button>
-                    {referrer?.url && (
-                        <Link href={referrer.url} sx={{ ml: "auto" }}>
-                            {msg("backToApplication")}
-                        </Link>
-                    )}
-                </Stack>
+                <FormActions
+                    saveLabel={msg("doSave")}
+                    cancelLabel={msg("doCancel")}
+                    backHref={referrer?.url}
+                    backLabel={msg("backToApplication")}
+                />
             </Box>
         </Template>
     );
