@@ -10,3 +10,7 @@ variable "admin_password" {
 variable "db_password" {
   sensitive = true
 }
+
+variable "mssql_sa_password" {
+  sensitive = true
+}
