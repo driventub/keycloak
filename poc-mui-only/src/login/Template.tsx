@@ -36,12 +36,12 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
     }
 
     return (
-        <Box sx={{ height: "100vh", display: "flex", overflow: "hidden" }}>
+        <Box sx={{ height: "100vh", display: "flex", justifyContent: "center", overflow: "hidden" }}>
             <Box
                 sx={{
                     display: { xs: "none", md: "block" },
                     position: "relative",
-                    width: { md: "60%" },
+                    width: { md: "66.6667%" },
                     height: "100%",
                     flexShrink: 0,
                     backgroundImage: `url(${import.meta.env.BASE_URL}img/Fondo-BIT.jpg)`,
@@ -54,12 +54,13 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
 
             <Box
                 sx={{
-                    width: { xs: "100%", md: "40%" },
+                    width: { xs: "100%", md: "33.3333%" },
                     flexShrink: 0,
                     height: "100%",
                     overflowY: "auto",
                     display: "flex",
                     flexDirection: "column",
+                    justifyContent: "center",
                     backgroundColor: tokens.color.card,
                     px: { xs: 3, sm: 6 },
                     py: 6
@@ -69,6 +70,10 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
                     sx={{
                         display: "flex",
                         justifyContent: "center",
+                        alignItems: "center",
+                        width: 280,
+                        height: 64,
+                        mx: "auto",
                         mb: 2
                     }}
                 >
@@ -76,7 +81,7 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
                         component="img"
                         src={`${import.meta.env.BASE_URL}img/${getRealmLogoFileName(realm.name)}`}
                         alt="Logo"
-                        sx={{ width: 280, height: "auto" }}
+                        sx={{ maxWidth: "100%", maxHeight: "100%", width: "auto", height: "auto", objectFit: "contain" }}
                     />
                 </Box>
 
