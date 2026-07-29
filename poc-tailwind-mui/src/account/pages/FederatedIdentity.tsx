@@ -3,7 +3,7 @@ import type { KcContext } from "../KcContext";
 import type { I18n } from "../i18n";
 import { Button, TextField } from "@mui/material";
 import { PageHeader } from "../components/PageHeader";
-import { EmptyState } from "../components/EmptyState";
+import { EmptyState } from "../../components/EmptyState";
 
 export default function FederatedIdentity(props: PageProps<Extract<KcContext, { pageId: "federatedIdentity.ftl" }>, I18n>) {
     const { kcContext, i18n, doUseDefaultCss, Template, classes } = props;

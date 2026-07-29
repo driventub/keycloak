@@ -1,26 +1,7 @@
 @import "tailwindcss/theme" layer(theme);
 @import "tailwindcss/utilities" layer(utilities);
+@import "./generated-tokens.css";
 @custom-variant dark (&:is(.dark *));
-
-:root {
-    --color-background: #ffffff;
-    --color-foreground: #606161;
-    --color-card: #ffffff;
-    --color-primary: #a3c243;
-    --color-primary-foreground: #ffffff;
-    --color-primary-hover: #8fad38;
-    --color-primary-active: #7a962f;
-    --color-secondary: #606161;
-    --color-secondary-foreground: #ffffff;
-    --color-muted: #f5f5f5;
-    --color-muted-foreground: #8b8b8c;
-    --color-destructive: #dc2626;
-    --color-success: #a3c243;
-    --color-warning: #f59e0b;
-    --color-info: #3b82f6;
-    --color-border: #e5e5e5;
-    --gradient-login: linear-gradient(135deg, #2f3a12 0%, #55651f 45%, #7a962f 70%, #a3c243 100%);
-}
 
 @theme inline {
     --color-background: var(--color-background);
@@ -32,6 +13,8 @@
     --color-primary-active: var(--color-primary-active);
     --color-secondary: var(--color-secondary);
     --color-secondary-foreground: var(--color-secondary-foreground);
+    --color-secondary-hover: var(--color-secondary-hover);
+    --color-secondary-active: var(--color-secondary-active);
     --color-muted: var(--color-muted);
     --color-muted-foreground: var(--color-muted-foreground);
     --color-destructive: var(--color-destructive);
@@ -39,5 +22,17 @@
     --color-warning: var(--color-warning);
     --color-info: var(--color-info);
     --color-border: var(--color-border);
-    --font-family-sans: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-family-sans: var(--font-family-sans);
+    --font-weight-light: var(--font-weight-light);
+    --font-weight-normal: var(--font-weight-normal);
+    --font-weight-semibold: var(--font-weight-semibold);
+    --font-weight-bold: var(--font-weight-bold);
+    --text-xs: var(--text-xs);
+    --text-sm: var(--text-sm);
+    --text-base: var(--text-base);
+    --text-lg: var(--text-lg);
+    --text-xl: var(--text-xl);
+    --text-2xl: var(--text-2xl);
+    --text-3xl: var(--text-3xl);
+    --text-4xl: var(--text-4xl);
 }

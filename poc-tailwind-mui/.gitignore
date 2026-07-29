@@ -53,6 +53,9 @@ jspm_packages
 /dist
 
 /dist_keycloak
+
+# Generated from src/theme/tokens/*.ts by scripts/generate-design-tokens.ts
+/src/styles/generated-tokens.css
 /build
 /storybook-static
 

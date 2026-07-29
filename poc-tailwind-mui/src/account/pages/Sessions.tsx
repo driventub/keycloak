@@ -1,9 +1,9 @@
 import type { PageProps } from "keycloakify/account/pages/PageProps";
 import type { KcContext } from "../KcContext";
 import type { I18n } from "../i18n";
-import { Button, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from "@mui/material";
+import { Button, TableBody, TableCell, TableHead, TableRow } from "@mui/material";
 import { PageHeader } from "../components/PageHeader";
-import { EmptyState } from "../components/EmptyState";
+import { DataTable } from "../../components/DataTable";
 
 export default function Sessions(props: PageProps<Extract<KcContext, { pageId: "sessions.ftl" }>, I18n>) {
     const { kcContext, i18n, doUseDefaultCss, Template, classes } = props;
@@ -16,40 +16,40 @@ export default function Sessions(props: PageProps<Extract<KcContext, { pageId: "
         <Template kcContext={kcContext} i18n={i18n} doUseDefaultCss={doUseDefaultCss} classes={classes} active="sessions">
             <PageHeader title={msg("sessionsHtmlTitle")} />
 
-            {sessions.sessions.length === 0 ? (
-                <EmptyState message={msg("sessions")} />
-            ) : (
-                <TableContainer className="mb-8">
-                    <Table size="small">
-                        <TableHead>
-                            <TableRow>
-                                <TableCell>{msg("ip")}</TableCell>
-                                <TableCell>{msg("started")}</TableCell>
-                                <TableCell>{msg("lastAccess")}</TableCell>
-                                <TableCell>{msg("expires")}</TableCell>
-                                <TableCell>{msg("clients")}</TableCell>
-                            </TableRow>
-                        </TableHead>
-                        <TableBody>
-                            {sessions.sessions.map((session, index) => (
-                                <TableRow key={index}>
-                                    <TableCell>{session.ipAddress}</TableCell>
-                                    <TableCell>{session.started}</TableCell>
-                                    <TableCell>{session.lastAccess}</TableCell>
-                                    <TableCell>{session.expires}</TableCell>
-                                    <TableCell>
-                                        <div className="flex flex-col gap-0.5">
-                                            {session.clients.map((client, clientIndex) => (
-                                                <span key={clientIndex}>{client}</span>
-                                            ))}
-                                        </div>
-                                    </TableCell>
-                                </TableRow>
-                            ))}
-                        </TableBody>
-                    </Table>
-                </TableContainer>
-            )}
+            <DataTable
+                isEmpty={sessions.sessions.length === 0}
+                emptyMessage={msg("sessions")}
+                className="mb-8"
+                head={
+                    <TableHead>
+                        <TableRow>
+                            <TableCell>{msg("ip")}</TableCell>
+                            <TableCell>{msg("started")}</TableCell>
+                            <TableCell>{msg("lastAccess")}</TableCell>
+                            <TableCell>{msg("expires")}</TableCell>
+                            <TableCell>{msg("clients")}</TableCell>
+                        </TableRow>
+                    </TableHead>
+                }
+            >
+                <TableBody>
+                    {sessions.sessions.map((session, index) => (
+                        <TableRow key={index}>
+                            <TableCell>{session.ipAddress}</TableCell>
+                            <TableCell>{session.started}</TableCell>
+                            <TableCell>{session.lastAccess}</TableCell>
+                            <TableCell>{session.expires}</TableCell>
+                            <TableCell>
+                                <div className="flex flex-col gap-0.5">
+                                    {session.clients.map((client, clientIndex) => (
+                                        <span key={clientIndex}>{client}</span>
+                                    ))}
+                                </div>
+                            </TableCell>
+                        </TableRow>
+                    ))}
+                </TableBody>
+            </DataTable>
 
             <form action={url.sessionsUrl} method="post">
                 <input type="hidden" name="stateChecker" value={stateChecker} />

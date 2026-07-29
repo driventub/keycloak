@@ -15,7 +15,7 @@ import {
 } from "@mui/material";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import { PageHeader } from "../components/PageHeader";
-import { FormActions } from "../components/FormActions";
+import { FormActions } from "../../components/FormActions";
 import { tokens } from "../../theme/tokens";
 
 export default function Totp(props: PageProps<Extract<KcContext, { pageId: "totp.ftl" }>, I18n>) {

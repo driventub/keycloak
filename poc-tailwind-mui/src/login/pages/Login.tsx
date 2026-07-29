@@ -39,9 +39,7 @@ export default function Login(props: PageProps<Extract<KcContext, { pageId: "log
             socialProvidersNode={
                 realm.password && social?.providers !== undefined && social.providers.length !== 0 ? (
                     <div className="flex flex-col gap-2 mt-2">
-                        <Divider sx={{ color: "text.secondary", fontSize: 14, "&::before, &::after": { borderColor: "divider" } }}>
-                            or
-                        </Divider>
+                        <Divider>or</Divider>
                         {social.providers.map(p =>
                             p.alias === "microsoft" ? (
                                 <MicrosoftSignInButton key={p.alias} loginUrl={p.loginUrl} />

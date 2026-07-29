@@ -1,5 +1,5 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
-import { ThemeProvider, CssBaseline } from "@mui/material";
+import { StyledEngineProvider, ThemeProvider, CssBaseline, GlobalStyles } from "@mui/material";
 import { getMuiTheme } from "./muiTheme";
 
 type ColorMode = "light" | "dark";
@@ -13,11 +13,6 @@ export function useColorMode() {
     return useContext(ColorModeContext);
 }
 
-/**
- * Wraps the app in a real MUI ThemeProvider whose palette actually switches with the toggle,
- * so every MUI component (Paper, TextField, Typography, Alert...) responds to dark mode —
- * not just the hand-styled Sidebar/Navbar shell.
- */
 export function ColorModeProvider(props: { children: ReactNode }) {
     const [mode, setMode] = useState<ColorMode>("light");
 
@@ -33,10 +28,13 @@ export function ColorModeProvider(props: { children: ReactNode }) {
 
     return (
         <ColorModeContext.Provider value={value}>
-            <ThemeProvider theme={theme}>
-                <CssBaseline />
-                {props.children}
-            </ThemeProvider>
+            <StyledEngineProvider enableCssLayer>
+                <GlobalStyles styles="@layer theme, base, mui, components, utilities;" />
+                <ThemeProvider theme={theme}>
+                    <CssBaseline />
+                    {props.children}
+                </ThemeProvider>
+            </StyledEngineProvider>
         </ColorModeContext.Provider>
     );
 }

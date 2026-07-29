@@ -13,8 +13,8 @@ Este flujo aplica cada vez que se modifica el `Dockerfile` o los temas de Keyclo
 1. Reconstruir la imagen de Docker
 
    ```bash
-   cd ~/proyecto-demo-keycloak/keycloak/docker
-   docker build -t keycloak-custom:1.0 .
+   cd ~/proyecto-demo-keycloak/keycloak
+   docker build -f docker/Dockerfile -t keycloak-custom:1.0 .
    ```
 
 2. Escalar el StatefulSet a 0 réplicas

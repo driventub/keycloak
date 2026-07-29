@@ -3,7 +3,7 @@ import type { KcContext } from "../KcContext";
 import type { I18n } from "../i18n";
 import { TextField } from "@mui/material";
 import { PageHeader } from "../components/PageHeader";
-import { FormActions } from "../components/FormActions";
+import { FormActions } from "../../components/FormActions";
 
 export default function Account(props: PageProps<Extract<KcContext, { pageId: "account.ftl" }>, I18n>) {
     const { kcContext, i18n, doUseDefaultCss, Template, classes } = props;

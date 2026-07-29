@@ -3,7 +3,7 @@ import type { KcContext } from "../KcContext";
 import type { I18n } from "../i18n";
 import { Button, Chip, Link, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from "@mui/material";
 import { PageHeader } from "../components/PageHeader";
-import { EmptyState } from "../components/EmptyState";
+import { EmptyState } from "../../components/EmptyState";
 
 function isArrayWithEmptyObject(variable: unknown): boolean {
     return (

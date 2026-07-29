@@ -2,17 +2,11 @@ import { createTheme } from "@mui/material/styles";
 import { tokens } from "./tokens";
 
 export function getMuiTheme(mode: "light" | "dark") {
-    const palette = mode === "dark" ? tokens.darkColor : tokens.color;
+    const modeColor = mode === "dark" ? tokens.darkColor : tokens.color;
 
     return createTheme({
         breakpoints: {
-            values: {
-                xs: 0,
-                sm: 640,
-                md: 768,
-                lg: 1024,
-                xl: 1280
-            }
+            values: tokens.breakpoints
         },
         palette: {
             mode,
@@ -32,9 +26,9 @@ export function getMuiTheme(mode: "light" | "dark") {
             warning: { main: tokens.color.warning },
             info: { main: tokens.color.info },
             success: { main: tokens.color.success },
-            background: { default: palette.background, paper: palette.card },
-            text: { primary: palette.foreground, secondary: palette.mutedForeground },
-            divider: palette.border
+            background: { default: modeColor.background, paper: modeColor.card },
+            text: { primary: modeColor.foreground, secondary: modeColor.mutedForeground },
+            divider: modeColor.border
         },
         shape: {
             borderRadius: 8
@@ -44,7 +38,12 @@ export function getMuiTheme(mode: "light" | "dark") {
             fontWeightLight: tokens.font.weight.light,
             fontWeightRegular: tokens.font.weight.normal,
             fontWeightMedium: tokens.font.weight.semibold,
-            fontWeightBold: tokens.font.weight.bold
+            fontWeightBold: tokens.font.weight.bold,
+            // Page/section titles (PageHeading, login welcome message, navbar realm name) are bold
+            // by convention across the app — set once here instead of on every Typography instance.
+            h4: { fontWeight: tokens.font.weight.bold },
+            h5: { fontWeight: tokens.font.weight.bold },
+            h6: { fontWeight: tokens.font.weight.semibold }
         },
         components: {
             MuiButton: {
@@ -70,7 +69,7 @@ export function getMuiTheme(mode: "light" | "dark") {
             MuiTableContainer: {
                 styleOverrides: {
                     root: {
-                        border: `1px solid ${palette.border}`,
+                        border: `1px solid ${modeColor.border}`,
                         borderRadius: tokens.radius.md
                     }
                 }
@@ -78,13 +77,13 @@ export function getMuiTheme(mode: "light" | "dark") {
             MuiTableCell: {
                 styleOverrides: {
                     root: {
-                        borderColor: palette.border,
+                        borderColor: modeColor.border,
                         fontSize: tokens.font.size.sm
                     },
                     head: {
                         fontWeight: tokens.font.weight.semibold,
-                        backgroundColor: palette.muted,
-                        color: palette.foreground
+                        backgroundColor: modeColor.muted,
+                        color: modeColor.foreground
                     }
                 }
             },
@@ -94,6 +93,17 @@ export function getMuiTheme(mode: "light" | "dark") {
                         "&:last-child td": {
                             borderBottom: 0
                         }
+                    }
+                }
+            },
+            MuiDivider: {
+                styleOverrides: {
+                    // Only targets dividers with a text label (e.g. the "or" separator above social
+                    // login buttons) via MUI's own auto-applied class — plain <Divider /> instances
+                    // elsewhere are unaffected.
+                    withChildren: {
+                        color: modeColor.mutedForeground,
+                        fontSize: tokens.font.size.sm
                     }
                 }
             }
